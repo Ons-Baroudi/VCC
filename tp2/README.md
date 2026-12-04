@@ -1,6 +1,6 @@
 # TP2 : Le Cloud Infrastructure (IaaS)
 
-**Binôme : Ons Baroudi, Nawfal ElHammadi**
+captures: https://docs.google.com/document/d/1-fAFBAdrTyxHV4-PD41QzoJRgB7OnFo7N5ugK9kCj_8/edit?tab=t.0 
 
 ## Étape 1 : Construire un réseau virtuel
 
