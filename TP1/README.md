@@ -1,6 +1,6 @@
 # TP1 : De la machine au conteneur
 
-**Binôme : Ons Baroudi, Nawfal Elhammadi**
+captures: https://docs.google.com/document/d/1Jvm56ogrtR1mQz4dkxgp0znOaA7kIPNqKMFpy4Wn0lI/edit?tab=t.0 
 
 ## Étape 1 : Découverte de la virtualisation
 
@@ -26,7 +26,7 @@ Une machine virtuelle (VM) est une représentation logicielle d'une machine phys
 
 Le conteneur Docker est une application avec ses dépendances et son environnement d'exécution, isolée et sans besoin virtualiser toute une machine.
 Il s'exécute sur le noyau de l'OS hôte (qui est notre vm), qui lui fournit ses propres processus, son propre système de fichiers et sa propre interface réseau.
-Aussi, il a une interface (observé lors du tp) eth0 et son IP est 172.17.0.2. Et il est crée à partir d'une image et vit tant que son processus principal tourne; `hello-world` s'est arrêté seul dès la fin de son programme.
+Aussi, il a une interface (observé lors du tp) eth0 et son IP est 172.17.0.2. Et il est crée à partir d'une image et vit tant que son processus principal tourne; hello-world s'est arrêté seul dès la fin de son programme.
 
 **2. Quelle différence fondamentale entre une machine virtuelle et un conteneur ?**
 
@@ -43,9 +43,9 @@ Comme on l'a vu au tp, le conteneur est lèger (45 mo) car n'embarque ni OS ni k
 
 **1. Pourquoi un Dockerfile est-il préférable à la configuration manuelle d'un conteneur ?**
 
-On a Configuré à la main dans `cnt1` : `apt update`, puis installation de `net-tools` et `ping`. Ces paquets n'existent que dans ce conteneur. Pour 50 ou 100 conteneurs, il faudrait refaire toutes ces étapes sur chacun : c'est long, pénible et chaque répétition risque une erreur ou un oubli.
+On a Configuré à la main dans cnt1 : apt update, puis installation de net-tools et ping. Ces paquets n'existent que dans ce conteneur. Pour 50 ou 100 conteneurs, il faudrait refaire toutes ces étapes sur chacun : c'est long, pénible et chaque répétition risque une erreur ou un oubli.
 
-Mais avec Dockerfile, cette configuration devient automatique et rapide car on décrit une seule fois les étapes; image de base, code, dépendances, port, commande ( et c'est un processus très long) , `docker build` produit une image, et chaque conteneur créé à partir d'elle est configuré à l'identique. Pour une mise à jour, on modifie une ligne du Dockerfile et on reconstruit, au lieu de reconfigurer chaque conteneur.
+Mais avec Dockerfile, cette configuration devient automatique et rapide car on décrit une seule fois les étapes; image de base, code, dépendances, port, commande ( et c'est un processus très long) , docker build produit une image, et chaque conteneur créé à partir d'elle est configuré à l'identique. Pour une mise à jour, on modifie une ligne du Dockerfile et on reconstruit, au lieu de reconfigurer chaque conteneur.
 
 **2. Quelle différence existe entre une image Docker et un conteneur Docker ?**
 
@@ -59,12 +59,12 @@ Une image donne autant de conteneurs qu'on veut, et modifier un conteneur ne mod
 
 **1. Pourquoi Docker Compose est-il préférable au lancement manuel de plusieurs conteneurs ?**
 
-À la main, il aurait fallu enchaîner 5 `docker build`, créer un réseau, 5 `docker run` avec les bons noms et ports, puis tout arrêter un par un. C'est l'enchaînement à risque et long (on peut produire des erreurs,oubli d'une étape, erreur de configuration).
+À la main, il aurait fallu enchaîner 5 docker build, créer un réseau, 5 docker run avec les bons noms et ports, puis tout arrêter un par un. C'est l'enchaînement à risque et long (on peut produire des erreurs,oubli d'une étape, erreur de configuration).
 Avec Compose, une commande construit les 5 images, une autre crée le réseau et lance l'application, une dernière supprime tout.
 
 **2. Quel est le rôle du fichier docker-compose.yml ?**
 
-Il décrit toute l'application dans un seul fichier : les 5 services de la calculatrice(sum,sub,mult,div et calculatrice), le Dockerfile de chacun et les ports publiés (seul `calculator` expose 50000:80, les autres restent sur le réseau interne)
+Il décrit toute l'application dans un seul fichier : les 5 services de la calculatrice(sum,sub,mult,div et calculatrice), le Dockerfile de chacun et les ports publiés (seul calculator expose 50000:80, les autres restent sur le réseau interne)
 
 **3. Dans quels cas Docker Compose pourrait-il atteindre ses limites ?**
 
