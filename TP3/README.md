@@ -4,7 +4,7 @@ Captures : https://docs.google.com/document/d/1F0MCeGktb7xBfGZKRa96oQKBc8OHuNXNc
 
 ## Étape 1
 
-Architecture : [architecture-tp3.drawio.png](https://github.com/Ons-Baroudi/VCC/blob/main/TP3/architecture-tp3.drawio.png)
+Architecture prévue : [architecture-tp3.drawio.png](https://github.com/Ons-Baroudi/VCC/blob/main/TP3/architecture-tp3.drawio.png)
 
 ![Schéma de l'architecture distribuée](architecture-tp3.drawio.png)
 
@@ -12,7 +12,7 @@ Architecture : [architecture-tp3.drawio.png](https://github.com/Ons-Baroudi/VCC/
 
 **1. Quels sont les différents rôles de la VM connectée à Internet dans votre architecture ?**
 
-`vm-calc` reçoit les requêtes des utilisateurs sur le port 50000, distribue les opérations aux services de calcul et sert de point d'accès SSH aux VM privées. C'est la seule VM qui possède une IP flottante.
+`vm-calc` distribue les opérations aux services de calcul et sert de point d'accès SSH aux VM privées. C'est la seule VM qui possède une IP flottante. Le frontal était publié avec `50000:80` et joignable sur le réseau privé.
 
 **2. Quels avantages apporte ce déploiement par rapport à une exécution de tous les services sur une seule machine ?**
 
@@ -22,7 +22,7 @@ Chaque service dispose de sa propre VM : une panne ou une mise à jour touche mo
 
 **1. Quels flux réseau sont nécessaires au fonctionnement de votre application ?**
 
-- Utilisateurs vers `vm-calc` : HTTP sur le port 50000, redirigé vers le port 80 du conteneur `calculator`.
+- Accès public au frontal : la publication Docker était `50000:80`. Depuis notre poste, l'IP flottante échouait sur le port `50000` et répondait sur le port `5000`.
 - `calculator` vers les services : HTTP sur les ports 50001 à 50004. Ces ports ne sont pas publiés sur l'IP flottante ; la règle entrante limite ces flux au groupe distant `sec-grp-tp2`.
 - Administration : SSH sur le port 22 ; les VM accèdent aussi à Internet pour installer Docker et cloner le dépôt.
 
