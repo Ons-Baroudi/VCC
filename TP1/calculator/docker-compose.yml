@@ -1,0 +1,17 @@
+services:
+  addition:
+    build: ./sum-service
+  division:
+    build: ./div-service
+  soustraction:
+    build: ./sub-service
+    networks:
+      default:
+        aliases:
+          - substraction
+  multiplication:
+    build: ./mul-service
+  calculator:
+    build: ./calc-service
+    ports:
+      - "50000:80"
